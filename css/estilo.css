@@ -592,10 +592,13 @@ html[data-tema="escuro"] ::selection{background:#0c4a6e; color:#e0f2fe}
   transition:border-color .15s, transform .15s, background .15s, color .15s;
 }
 .loja-btn img{width:22px; height:22px; border-radius:6px; object-fit:contain; background:#050a12}
-.loja-btn.baixatube-btn img{background:transparent}
+.loja-btn.baixatube-btn img, .loja-btn.viagens-btn img{background:transparent}
+.loja-btn.viagens-btn{background:rgba(2,132,199,0.08); border-color:rgba(2,132,199,0.25); color:#0284c7}
 .loja-btn:hover{border-color:var(--brand); transform:translateY(-1px); color:var(--brand)}
+.loja-btn.viagens-btn:hover{border-color:#0284c7; color:#0284c7}
 .loja-link{display:inline-flex; align-items:center; gap:8px}
 .loja-link img{width:18px; height:18px; border-radius:5px; object-fit:contain; background:#050a12}
+.loja-link img[src*="viagens-ico"], .loja-link img[src*="baixatube-ico"]{background:transparent}
 
 .top-lista{list-style:none; display:flex; flex-direction:column; gap:10px; margin-top:26px}
 .top-item{
@@ -629,12 +632,13 @@ html[data-tema="escuro"] ::selection{background:#0c4a6e; color:#e0f2fe}
   .top-lic{order:4; width:100%; padding-left:52px}
   .top-item .btn{order:3; margin-left:auto}
 }
-@media (max-width:430px){
-  .loja-btn span{display:none}
-  .loja-btn{padding:8px 9px}
+@media (max-width:640px){
+  .loja-btn .txt-btn, .loja-btn span:not(.ico-viagens){display:none}
+  .loja-btn{padding:7px 9px}
 }
 
 html[data-tema="escuro"] .loja-btn{background:var(--surface); border-color:var(--line-2); color:var(--brand-ink)}
+html[data-tema="escuro"] .loja-btn.viagens-btn{background:rgba(56,189,248,0.12); border-color:rgba(56,189,248,0.3); color:#38bdf8}
 html[data-tema="escuro"] .top-item{background:var(--surface); border-color:var(--line)}
 html[data-tema="escuro"] .top-item:hover{border-color:var(--borda-hover)}
 html[data-tema="escuro"] .top-ico{background:var(--surface-2); border-color:var(--line)}
