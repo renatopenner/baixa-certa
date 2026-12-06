@@ -700,7 +700,16 @@ html[data-tema="escuro"] .escolha:hover{border-color:var(--borda-hover)}
   gap:36px; align-items:center;
 }
 .hero-texto{min-width:0}
-.hero-banner-col{min-width:0}
+.hero-banner-col{min-width:0; display:flex; flex-direction:column; gap:20px}
+.hero-visual-top{
+  display:flex; flex-direction:column; align-items:center; gap:14px;
+}
+.hero-visual-top .hero-grade{
+  position:static;
+}
+.hero-visual-top .hero-selo{
+  position:static;
+}
 .banner-carrossel{
   position:relative; overflow:hidden; border-radius:20px;
   border:1px solid rgba(14,165,233,.28);
