@@ -694,21 +694,26 @@ html[data-tema="escuro"] .top5-ico{background:var(--surface-2); border-color:var
 html[data-tema="escuro"] .escolha{background:var(--surface); border-color:var(--line)}
 html[data-tema="escuro"] .escolha:hover{border-color:var(--borda-hover)}
 
-/* ---------- Banner rotativo de apps Penner Tech ---------- */
-.banner-destaque-sec{padding:26px 0 6px}
+/* ---------- Banner rotativo de apps Penner Tech no Hero ---------- */
+.hero-grid{
+  display:grid; grid-template-columns:minmax(0, 1.02fr) minmax(0, .98fr);
+  gap:36px; align-items:center;
+}
+.hero-texto{min-width:0}
+.hero-banner-col{min-width:0}
 .banner-carrossel{
   position:relative; overflow:hidden; border-radius:20px;
   border:1px solid rgba(14,165,233,.28);
   background:#071322;
-  box-shadow:0 18px 44px -22px rgba(7,19,34,.75);
-  min-height:290px;
+  box-shadow:0 20px 46px -22px rgba(7,19,34,.8);
+  min-height:370px;
 }
-.banner-slides{position:relative; min-height:290px}
+.banner-slides{position:relative; min-height:370px}
 .banner-slide{
   position:absolute; inset:0; opacity:0; visibility:hidden;
   transition:opacity .55s ease, visibility .55s ease, transform .55s ease;
   transform:scale(1.015);
-  display:flex; align-items:center; padding:34px 64px;
+  display:flex; align-items:center; padding:34px 56px 52px;
   background-color:#071322;
 }
 .banner-slide.ativo{
@@ -720,16 +725,16 @@ html[data-tema="escuro"] .escolha:hover{border-color:var(--borda-hover)}
 }
 .banner-scrim{
   position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(95deg, rgba(7,15,28,.96) 0%, rgba(7,15,28,.86) 44%, rgba(7,15,28,.32) 76%, rgba(7,15,28,.12) 100%);
+  background:linear-gradient(95deg, rgba(7,15,28,.96) 0%, rgba(7,15,28,.88) 54%, rgba(7,15,28,.48) 82%, rgba(7,15,28,.22) 100%);
 }
 .banner-slide[data-tema-banner="supervolume"] .banner-scrim{
-  background:linear-gradient(95deg, rgba(11,14,23,.96) 0%, rgba(11,14,23,.86) 44%, rgba(11,14,23,.34) 76%, rgba(11,14,23,.12) 100%);
+  background:linear-gradient(95deg, rgba(11,14,23,.96) 0%, rgba(11,14,23,.88) 54%, rgba(11,14,23,.48) 82%, rgba(11,14,23,.22) 100%);
 }
 .banner-slide[data-tema-banner="drift"] .banner-scrim{
-  background:linear-gradient(95deg, rgba(18,19,26,.96) 0%, rgba(18,19,26,.86) 44%, rgba(18,19,26,.34) 76%, rgba(18,19,26,.12) 100%);
+  background:linear-gradient(95deg, rgba(18,19,26,.96) 0%, rgba(18,19,26,.88) 54%, rgba(18,19,26,.48) 82%, rgba(18,19,26,.22) 100%);
 }
 .banner-conteudo{
-  position:relative; z-index:2; max-width:540px;
+  position:relative; z-index:2; max-width:460px;
   display:flex; flex-direction:column; align-items:flex-start; gap:12px;
 }
 .banner-badge{
@@ -751,12 +756,13 @@ html[data-tema="escuro"] .escolha:hover{border-color:var(--borda-hover)}
   padding:6px; object-fit:contain;
 }
 .banner-conteudo h2{
-  color:#fff; font-size:clamp(24px,3vw,32px); line-height:1.12; letter-spacing:-.02em;
+  color:#fff; font-size:clamp(22px,2.4vw,29px); line-height:1.12; letter-spacing:-.02em;
 }
 .banner-conteudo p{
-  color:rgba(226,232,240,.88); font-size:15px; line-height:1.55; max-width:480px;
+  color:rgba(226,232,240,.9); font-size:14.5px; line-height:1.55; max-width:430px;
 }
 .banner-acoes{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px}
+.banner-acoes .btn{padding:12px 16px; font-size:14px}
 .banner-cta-primary{
   background:linear-gradient(135deg,#0284c7 0%, #0ea5e9 58%, #ef4444 100%);
   color:#fff; border:none; box-shadow:0 10px 24px -10px rgba(14,165,233,.85);
@@ -778,15 +784,15 @@ html[data-tema="escuro"] .escolha:hover{border-color:var(--borda-hover)}
 
 .banner-nav{
   position:absolute; top:50%; transform:translateY(-50%); z-index:4;
-  width:36px; height:36px; border-radius:999px;
+  width:34px; height:34px; border-radius:999px;
   border:1px solid rgba(255,255,255,.22); background:rgba(7,15,28,.65);
-  color:#fff; font-size:20px; line-height:1; cursor:pointer;
+  color:#fff; font-size:19px; line-height:1; cursor:pointer;
   display:flex; align-items:center; justify-content:center;
   backdrop-filter:blur(6px); transition:background .15s, border-color .15s, transform .15s;
 }
 .banner-nav:hover{background:rgba(14,165,233,.75); border-color:#38bdf8}
-.banner-prev{left:12px}
-.banner-next{right:12px}
+.banner-prev{left:10px}
+.banner-next{right:10px}
 
 .banner-dots{
   position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:4;
@@ -801,9 +807,13 @@ html[data-tema="escuro"] .escolha:hover{border-color:var(--borda-hover)}
 }
 .banner-dot.ativo{width:24px; background:#38bdf8}
 
-@media (max-width:760px){
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr; gap:28px}
   .banner-carrossel, .banner-slides{min-height:330px}
-  .banner-slide{padding:26px 22px 46px}
+}
+@media (max-width:760px){
+  .banner-carrossel, .banner-slides{min-height:340px}
+  .banner-slide{padding:26px 22px 48px}
   .banner-bg{object-position:75% center; opacity:.55}
   .banner-scrim{background:linear-gradient(180deg, rgba(7,15,28,.88) 0%, rgba(7,15,28,.72) 60%, rgba(7,15,28,.9) 100%)}
   .banner-nav{display:none}
