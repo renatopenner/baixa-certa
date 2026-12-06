@@ -100,4 +100,72 @@
   } catch (e) { /* navegador antigo: ignora */ }
 
   aplica();
+
+  // Carrossel do banner de apps Penner Tech (BaixaTube Web + SuperVolume)
+  var carrossel = document.getElementById('bannerCarrossel');
+  if (carrossel) {
+    var slides = Array.prototype.slice.call(carrossel.querySelectorAll('.banner-slide'));
+    var dots = Array.prototype.slice.call(carrossel.querySelectorAll('.banner-dot'));
+    var btnPrev = carrossel.querySelector('.banner-prev');
+    var btnNext = carrossel.querySelector('.banner-next');
+    var atual = 0;
+    var timer = null;
+    var toqueX = null;
+
+    function irPara(idx) {
+      if (!slides.length) return;
+      atual = (idx + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        var on = i === atual;
+        s.classList.toggle('ativo', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      dots.forEach(function (d, i) {
+        var on = i === atual;
+        d.classList.toggle('ativo', on);
+        d.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    function iniciaAuto() {
+      paraAuto();
+      if (slides.length > 1) {
+        timer = window.setInterval(function () { irPara(atual + 1); }, 6000);
+      }
+    }
+
+    function paraAuto() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    if (btnPrev) btnPrev.addEventListener('click', function () { irPara(atual - 1); iniciaAuto(); });
+    if (btnNext) btnNext.addEventListener('click', function () { irPara(atual + 1); iniciaAuto(); });
+    dots.forEach(function (d, i) {
+      d.addEventListener('click', function () { irPara(i); iniciaAuto(); });
+    });
+
+    carrossel.addEventListener('mouseenter', paraAuto);
+    carrossel.addEventListener('mouseleave', iniciaAuto);
+    carrossel.addEventListener('focusin', paraAuto);
+    carrossel.addEventListener('focusout', iniciaAuto);
+
+    carrossel.addEventListener('touchstart', function (ev) {
+      if (ev.touches && ev.touches[0]) toqueX = ev.touches[0].clientX;
+    }, { passive: true });
+    carrossel.addEventListener('touchend', function (ev) {
+      if (toqueX === null || !ev.changedTouches || !ev.changedTouches[0]) return;
+      var dx = ev.changedTouches[0].clientX - toqueX;
+      toqueX = null;
+      if (Math.abs(dx) > 40) {
+        irPara(dx < 0 ? atual + 1 : atual - 1);
+        iniciaAuto();
+      }
+    }, { passive: true });
+
+    irPara(0);
+    iniciaAuto();
+  }
 })();
