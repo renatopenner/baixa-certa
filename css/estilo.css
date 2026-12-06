@@ -132,8 +132,15 @@ svg.i{width:18px; height:18px; flex:0 0 auto; vertical-align:-3px}
   border-radius:10px; padding:11px 13px; margin:2px 0 14px; color:var(--ink-2);
   overflow-wrap:anywhere;
 }
+.hero-topo{
+  display:grid;
+  grid-template-columns:minmax(0, auto) minmax(240px, 1fr) auto;
+  align-items:center;
+  gap:20px 32px;
+}
+.hero-titulo{min-width:0}
 .kicker{
-  display:inline-flex; align-items:center; gap:9px; margin-bottom:22px;
+  display:inline-flex; align-items:center; gap:9px; margin-bottom:18px;
   font-size:12.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
   color:var(--brand); background:var(--brand-soft); border:1px solid #cdeaf9;
   border-radius:999px; padding:7px 15px;
@@ -145,7 +152,9 @@ svg.i{width:18px; height:18px; flex:0 0 auto; vertical-align:-3px}
   background:linear-gradient(100deg,var(--brand),var(--brand-2) 55%,#22b8cf);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
+.hero-topo h1{font-size:clamp(32px,4.2vw,50px); line-height:1.05; max-width:14ch}
 .lead{color:var(--mut); font-size:18px; max-width:600px; margin-top:20px; line-height:1.62}
+.hero-topo .lead{font-size:16.5px; max-width:44ch; margin-top:0; line-height:1.6}
 .lead strong{color:var(--ink-2); font-weight:700}
 
 /* busca */
@@ -177,8 +186,11 @@ svg.i{width:18px; height:18px; flex:0 0 auto; vertical-align:-3px}
 .selos svg{width:17px; height:17px; color:var(--ok)}
 
 /* miolo visual do hero: mosaico de ícones */
+.hero-visual{
+  display:flex; flex-direction:column; align-items:center; gap:14px;
+  pointer-events:none;
+}
 .hero-grade{
-  position:absolute; right:0; top:62px; z-index:0; pointer-events:none;
   display:grid; grid-template-columns:repeat(4,58px); gap:15px;
 }
 .hero-ico{
@@ -192,14 +204,20 @@ svg.i{width:18px; height:18px; flex:0 0 auto; vertical-align:-3px}
 .hero-ico:nth-child(3n){animation-delay:-4s}
 @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .hero-selo{
-  position:absolute; right:34px; top:214px; z-index:1;
   display:inline-flex; align-items:center; gap:7px;
   background:#fff; border:1px solid var(--line-2); border-radius:999px;
   padding:7px 14px; font-size:12.5px; font-weight:700; color:var(--ink-2);
   box-shadow:0 12px 30px -18px rgba(10,26,43,.5);
 }
 .hero-selo svg{width:14px; height:14px; color:var(--ok)}
-@media (max-width:1080px){ .hero-grade,.hero-selo{display:none} }
+@media (max-width:1080px){
+  .hero-topo{grid-template-columns:minmax(0, auto) minmax(240px, 1fr)}
+  .hero-visual,.hero-grade,.hero-selo{display:none}
+}
+@media (max-width:780px){
+  .hero-topo{grid-template-columns:1fr; gap:16px}
+  .hero-topo .lead{max-width:600px}
+}
 
 /* ---------- chips de categoria ---------- */
 .chips{display:flex; gap:9px; flex-wrap:wrap; margin-top:26px}
