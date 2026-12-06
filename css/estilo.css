@@ -694,35 +694,23 @@ html[data-tema="escuro"] .top5-ico{background:var(--surface-2); border-color:var
 html[data-tema="escuro"] .escolha{background:var(--surface); border-color:var(--line)}
 html[data-tema="escuro"] .escolha:hover{border-color:var(--borda-hover)}
 
-/* ---------- Banner rotativo de apps Penner Tech no Hero ---------- */
-.hero-grid{
-  display:grid; grid-template-columns:minmax(0, 1.02fr) minmax(0, .98fr);
-  gap:36px; align-items:center;
-}
-.hero-texto{min-width:0}
-.hero-banner-col{min-width:0; display:flex; flex-direction:column; gap:20px}
-.hero-visual-top{
-  display:flex; flex-direction:column; align-items:center; gap:14px;
-}
-.hero-visual-top .hero-grade{
-  position:static;
-}
-.hero-visual-top .hero-selo{
-  position:static;
+/* ---------- Banner rotativo de apps Penner Tech no Hero (largura total) ---------- */
+.banner-hero-wide{
+  margin-top:34px; width:100%;
 }
 .banner-carrossel{
   position:relative; overflow:hidden; border-radius:20px;
   border:1px solid rgba(14,165,233,.28);
   background:#071322;
   box-shadow:0 20px 46px -22px rgba(7,19,34,.8);
-  min-height:370px;
+  min-height:290px;
 }
-.banner-slides{position:relative; min-height:370px}
+.banner-slides{position:relative; min-height:290px}
 .banner-slide{
   position:absolute; inset:0; opacity:0; visibility:hidden;
   transition:opacity .55s ease, visibility .55s ease, transform .55s ease;
   transform:scale(1.015);
-  display:flex; align-items:center; padding:34px 56px 52px;
+  display:flex; align-items:center; padding:34px 64px 48px;
   background-color:#071322;
 }
 .banner-slide.ativo{
@@ -743,7 +731,7 @@ html[data-tema="escuro"] .escolha:hover{border-color:var(--borda-hover)}
   background:linear-gradient(95deg, rgba(18,19,26,.96) 0%, rgba(18,19,26,.88) 54%, rgba(18,19,26,.48) 82%, rgba(18,19,26,.22) 100%);
 }
 .banner-conteudo{
-  position:relative; z-index:2; max-width:460px;
+  position:relative; z-index:2; max-width:560px;
   display:flex; flex-direction:column; align-items:flex-start; gap:12px;
 }
 .banner-badge{
