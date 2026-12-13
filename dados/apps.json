@@ -1,6 +1,6 @@
 {
-  "atualizado": "2026-11-28",
-  "total": 232,
+  "atualizado": "2026-12-13",
+  "total": 233,
   "apps": [
     {
       "slug": "0ad",
@@ -5402,6 +5402,42 @@
       "icone": "obsidian",
       "destaque": false,
       "url_verificado_em": "2026-11-11"
+    },
+    {
+      "slug": "ocenaudio",
+      "nome": "ocenaudio",
+      "fabricante": "ocenaudio Team (UFSC)",
+      "categoria": "multimidia",
+      "site_oficial": "https://www.ocenaudio.com/",
+      "url_download": "https://www.ocenaudio.com/downloads/index.php/ocenaudio_windows64.exe",
+      "tipo_download": "direto",
+      "url_download_final": "https://www.ocenaudio.com/downloads/index.php/ocenaudio_windows64.exe",
+      "status_http": 200,
+      "content_type": "application/octet-stream",
+      "tamanho_arquivo": "58,1 MB",
+      "versao": "3.22.3",
+      "so": [
+        "windows",
+        "mac",
+        "linux"
+      ],
+      "arquitetura": "x86-64",
+      "licenca": "Freeware",
+      "gratis": "100% grátis para uso pessoal e comercial",
+      "resumo": "Editor de áudio gratuito, leve e rápido para cortar, aplicar efeitos e exportar sem complicação.",
+      "descricao": "Editor de áudio multiplataforma rápido e fácil de usar, ideal para cortar falas, limpar trechos errados, aplicar fade, normalização e equalização em tempo real. Suporta plugins VST, edição de arquivos grandes sem travar e exportação em MP3, WAV, OGG e FLAC.",
+      "destaques": [
+        "Interface limpa e leve",
+        "Edição rápida com prévia em tempo real",
+        "Suporte a plugins VST",
+        "Windows, Mac e Linux"
+      ],
+      "requisitos": "Windows 10/11 64-bit",
+      "observacoes": "Instalador oficial 64-bit direto do site do desenvolvedor (cerca de 58,1 MB).",
+      "pago": false,
+      "icone": "ocenaudio",
+      "destaque": false,
+      "url_verificado_em": "2026-12-13"
     },
     {
       "slug": "ollama",
