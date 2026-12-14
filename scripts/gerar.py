@@ -225,7 +225,7 @@ def logo_marca(sufixo: str = "topo") -> str:
 
 
 def head(titulo: str, descricao: str, canonical: str, raiz: str, og_tipo: str = "website",
-         extra_head: str = "") -> str:
+         extra_head: str = "", css_v: str = "2", js_v: str = "1") -> str:
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -254,8 +254,8 @@ def head(titulo: str, descricao: str, canonical: str, raiz: str, og_tipo: str = 
 <link rel="icon" href="{raiz}img/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="{raiz}img/apple-touch-icon.png">
 <script>(function(){{try{{var m=document.cookie.match(/(?:^|;\\s*)pt_tema=(escuro|claro)/);document.documentElement.setAttribute("data-tema",m?m[1]:"claro")}}catch(e){{document.documentElement.setAttribute("data-tema","claro")}}}})();</script>
-<link rel="stylesheet" href="{raiz}css/estilo.css?v=2">
-<script defer src="{raiz}js/site.js?v=1"></script>
+<link rel="stylesheet" href="{raiz}css/estilo.css?v={css_v}">
+<script defer src="{raiz}js/site.js?v={js_v}"></script>
 <script defer src="{raiz}js/tema.js?v=1"></script>
 {extra_head}</head>"""
 
@@ -506,8 +506,81 @@ def escolhas_categorias(apps: list[dict], categorias: dict) -> str:
     return '<div class="escolhas">' + "".join(itens) + "</div>"
 
 
+def banner_rotativo() -> str:
+    """Banner rotativo do topo da home.
+
+    Este bloco foi editado direto no index.html (commits do hero/banner) e era
+    apagado quando o gerador rodava. Mantenha-o aqui para que `gerar.py` não
+    remova o banner de novo.
+    """
+    return """
+      <div class="banner-carrossel banner-hero-wide" id="bannerCarrossel" role="region" aria-roledescription="carrossel" aria-label="Destaques Penner Tech">
+        <div class="banner-slides">
+          <article class="banner-slide ativo" data-tema-banner="baixatube" aria-hidden="false">
+            <img class="banner-bg" src="img/banner-baixatube.jpg" alt="" loading="eager" decoding="async">
+            <div class="banner-scrim" aria-hidden="true"></div>
+            <div class="banner-conteudo">
+              <span class="banner-badge">App Web Oficial · Penner Tech</span>
+              <div class="banner-titulo-wrap">
+                <img class="banner-ico" src="img/baixatube-ico.svg" alt="" width="46" height="46">
+                <h2>BaixaTube Web</h2>
+              </div>
+              <p>Baixe vídeos e áudios do YouTube, Instagram, TikTok e Facebook direto pelo navegador — rápido, gratuito e sem instalar nada.</p>
+              <div class="banner-acoes">
+                <a class="btn banner-cta-primary" href="https://baixatube.pennertech.com.br/" target="_blank" rel="noopener">Abrir BaixaTube Web ↗</a>
+                <a class="btn banner-cta-sec" href="https://github.com/renatopenner/BaixaTubeMobile/releases/latest" target="_blank" rel="noopener">Versão Android (APK)</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="banner-slide" data-tema-banner="supervolume" aria-hidden="true">
+            <img class="banner-bg" src="img/banner-supervolume.jpg" alt="" loading="lazy" decoding="async">
+            <div class="banner-scrim" aria-hidden="true"></div>
+            <div class="banner-conteudo">
+              <span class="banner-badge">Versão Instalada · Windows &amp; Linux</span>
+              <div class="banner-titulo-wrap">
+                <img class="banner-ico" src="img/apps/supervolume.svg" alt="" width="46" height="46">
+                <h2>SuperVolume</h2>
+              </div>
+              <p>Amplifique o som do seu PC ou notebook em até 300% (e 500% no modo Turbo) com limitador anti-distorção e medidor VU em tempo real.</p>
+              <div class="banner-acoes">
+                <a class="btn banner-cta-primary" href="https://github.com/renatopenner/SuperVolume/releases/download/v1.0.0/SuperVolume-1.0.0-Setup.msi" target="_blank" rel="noopener">Baixar Windows (.msi)</a>
+                <a class="btn banner-cta-sec" href="a/supervolume.html">Ver Linux e detalhes →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="banner-slide" data-tema-banner="drift" aria-hidden="true">
+            <img class="banner-bg" src="img/banner-drift.jpg" alt="" loading="lazy" decoding="async">
+            <div class="banner-scrim" aria-hidden="true"></div>
+            <div class="banner-conteudo">
+              <span class="banner-badge">Alternativa Grátis ao CapCut · Windows &amp; Mobile</span>
+              <div class="banner-titulo-wrap">
+                <img class="banner-ico" src="img/apps/drift.png" alt="" width="46" height="46">
+                <h2>Drift Editor de Vídeo</h2>
+              </div>
+              <p>Edite vídeos no PC ou celular sem marca d'água, sem assinatura e sem login: timeline multitrack, keyframes e legendas automáticas com IA local.</p>
+              <div class="banner-acoes">
+                <a class="btn banner-cta-primary" href="a/drift.html">Baixar Windows (.exe) →</a>
+                <a class="btn banner-cta-sec" href="a/drift-android.html">Versão Mobile (Android) →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button class="banner-nav banner-prev" type="button" aria-label="Banner anterior">‹</button>
+        <button class="banner-nav banner-next" type="button" aria-label="Próximo banner">›</button>
+        <div class="banner-dots" role="tablist" aria-label="Selecionar aplicativo em destaque">
+          <button class="banner-dot ativo" type="button" role="tab" aria-selected="true" aria-label="BaixaTube Web"></button>
+          <button class="banner-dot" type="button" role="tab" aria-selected="false" aria-label="SuperVolume"></button>
+          <button class="banner-dot" type="button" role="tab" aria-selected="false" aria-label="Drift Editor de Vídeo"></button>
+        </div>
+      </div>
+"""
+
+
 def pagina_index(apps, categorias, contagem, atualizado) -> str:
-    destaques = [a for a in apps if a.get("destaque")][:11]
+    destaques = [a for a in apps if a.get("destaque")][:10]
     if len(destaques) < 6:
         destaques = apps[:10]
     n_pagos = sum(1 for a in apps if a.get("pago"))
@@ -625,17 +698,32 @@ def pagina_index(apps, categorias, contagem, atualizado) -> str:
             URL_BASE + "/",
             "",
             extra_head=extra,
+            css_v="8",
+            js_v="2",
         )
         + topo("", "inicio")
         + f"""
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="kicker"><span class="ponto"></span>Download do site oficial, sem enrolação</p>
-      <h1>Baixe <em>certo</em>.<br>O link é do fabricante.</h1>
-      <p class="lead">São {n_gratis} apps gratuitos e {n_pagos} pagos — todos com
-      <strong>link direto para o site oficial do fabricante</strong>. Nada de instalador
-      empacotado, cadastro obrigatório, preço escondido ou botão falso de "Baixar aqui".</p>
+      <div class="hero-topo">
+        <div class="hero-titulo">
+          <p class="kicker"><span class="ponto"></span>Download do site oficial, sem enrolação</p>
+          <h1>Baixe <em>certo</em>.<br>O link é do fabricante.</h1>
+        </div>
+        <p class="lead">São {n_gratis} apps gratuitos e {n_pagos} pagos — todos com
+        <strong>link direto para o site oficial do fabricante</strong>. Nada de instalador
+        empacotado, cadastro obrigatório, preço escondido ou botão falso de "Baixar aqui".</p>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-grade">
+            {''.join(f'<span class="hero-ico">{icone_app(a)}</span>' for a in destaques[:8])}
+          </div>
+          <span class="hero-selo">{ICONES['check']} {plural(len(apps), 'app', 'apps')} verificados</span>
+        </div>
+      </div>
+
+      {banner_rotativo()}
+
       <form class="busca" role="search" onsubmit="return false">
         <label class="busca-in">
           {ICONES['busca']}
@@ -649,12 +737,6 @@ def pagina_index(apps, categorias, contagem, atualizado) -> str:
       <ul class="selos">
         {''.join(topo_selos)}
       </ul>
-      <div aria-hidden="true">
-        <div class="hero-grade">
-          {''.join(f'<span class="hero-ico">{icone_app(a)}</span>' for a in destaques[:8])}
-        </div>
-        <span class="hero-selo">{ICONES['check']} {plural(len(apps), 'app', 'apps')} verificados</span>
-      </div>
     </div>
   </section>
 

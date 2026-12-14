@@ -80,6 +80,20 @@ def main() -> int:
             except json.JSONDecodeError as exc:
                 erros.append(f"{rel}: JSON-LD inválido ({exc})")
 
+        # Home: estrutura do hero + banner rotativo (regressão conhecida do gerador)
+        if rel == "index.html":
+            if 'class="hero-topo"' not in html:
+                erros.append("index.html: estrutura do hero (hero-topo) ausente")
+            if 'id="bannerCarrossel"' not in html:
+                erros.append("index.html: banner rotativo ausente (bannerCarrossel)")
+            else:
+                slides = len(re.findall(r'<article class="banner-slide', html))
+                dots = len(re.findall(r'<button class="banner-dot', html))
+                if slides < 2:
+                    erros.append(f"index.html: banner rotativo com poucos slides ({slides})")
+                if dots != slides:
+                    erros.append(f"index.html: banner com {slides} slides e {dots} indicadores")
+
     # sitemap
     sitemap = (RAIZ / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)

@@ -6376,7 +6376,7 @@
       "observacoes": "O servidor público gratuito do projeto atende uso leve; para uso frequente ou comercial vale hospedar o próprio servidor. O release também traz .msi e versão portátil, além de clientes para macOS, Linux, Android e iOS. A instalação pode ser feita só para um usuário ou como serviço do Windows.",
       "pago": false,
       "icone": "rustdesk",
-      "destaque": true,
+      "destaque": false,
       "url_verificado_em": "2026-12-14"
     },
     {
