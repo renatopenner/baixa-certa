@@ -239,7 +239,7 @@ ICONES = {
 DESTAQUES = [
     "chrome", "whatsapp-messenger", "microsoft-365", "adobe-photoshop",
     "libreoffice", "vlc", "davinci-resolve", "obs-studio",
-    "gimp", "7zip", "vscode", "qbittorrent", "winrar", "localsend",
+    "gimp", "7zip", "vscode", "qbittorrent", "winrar", "localsend", "rustdesk",
 ]
 
 ESPERADOS = {

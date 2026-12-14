@@ -507,7 +507,7 @@ def escolhas_categorias(apps: list[dict], categorias: dict) -> str:
 
 
 def pagina_index(apps, categorias, contagem, atualizado) -> str:
-    destaques = [a for a in apps if a.get("destaque")][:10]
+    destaques = [a for a in apps if a.get("destaque")][:11]
     if len(destaques) < 6:
         destaques = apps[:10]
     n_pagos = sum(1 for a in apps if a.get("pago"))

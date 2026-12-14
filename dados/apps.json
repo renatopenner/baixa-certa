@@ -6347,13 +6347,13 @@
       "fabricante": "RustDesk (projeto open source)",
       "categoria": "internet",
       "site_oficial": "https://rustdesk.com/",
-      "url_download": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe",
+      "url_download": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe",
       "tipo_download": "direto",
-      "url_download_final": "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe",
+      "url_download_final": "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe",
       "status_http": 200,
       "content_type": "application/octet-stream",
-      "tamanho_arquivo": "25,0 MB",
-      "versao": "1.5.3",
+      "tamanho_arquivo": "25,2 MB",
+      "versao": "1.5.5",
       "so": [
         "windows",
         "mac",
@@ -6376,8 +6376,8 @@
       "observacoes": "O servidor público gratuito do projeto atende uso leve; para uso frequente ou comercial vale hospedar o próprio servidor. O release também traz .msi e versão portátil, além de clientes para macOS, Linux, Android e iOS. A instalação pode ser feita só para um usuário ou como serviço do Windows.",
       "pago": false,
       "icone": "rustdesk",
-      "destaque": false,
-      "url_verificado_em": "2026-11-11"
+      "destaque": true,
+      "url_verificado_em": "2026-12-14"
     },
     {
       "slug": "sharex",
