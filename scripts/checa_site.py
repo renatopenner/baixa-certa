@@ -94,6 +94,20 @@ def main() -> int:
                 if dots != slides:
                     erros.append(f"index.html: banner com {slides} slides e {dots} indicadores")
 
+        # Página do RustDesk: guia de servidor próprio e links dos projetos
+        if rel == "a/rustdesk.html":
+            if 'id="servidor-proprio"' not in html:
+                erros.append("a/rustdesk.html: guia de servidor próprio ausente (servidor-proprio)")
+            for url in (
+                "https://github.com/rustdesk/rustdesk-server",
+                "https://github.com/marcpope/cortendesk",
+                "https://github.com/Ylianst/MeshCentral",
+                "https://github.com/lejianwen/rustdesk-api",
+                "https://rustdesk.com/docs/pt/self-host/",
+            ):
+                if url not in html:
+                    erros.append(f"a/rustdesk.html: link ausente no guia: {url}")
+
     # sitemap
     sitemap = (RAIZ / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)

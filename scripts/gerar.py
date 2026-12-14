@@ -1225,6 +1225,11 @@ def pagina_app(app: dict, apps: list[dict], categorias: dict, atualizado: str) -
         titulo_obs = "Antes de comprar" if eh_pago(app) else "Antes de instalar"
         obs = f"""<div class="aviso">{ICONES['info']}
 <div><strong>{titulo_obs}:</strong> {esc(app['observacoes'])}</div></div>"""
+    guia_bloco = ""
+    if app["slug"] == "rustdesk":
+        guia_path = DADOS / "guias" / "rustdesk-servidor.html"
+        if guia_path.exists():
+            guia_bloco = guia_path.read_text(encoding="utf-8").rstrip() + "\n\n    "
     tags = [
         selo_preco(app),
         ('<span class="tag tag-link">Site oficial</span>' if eh_pago(app) else
@@ -1367,7 +1372,7 @@ def pagina_app(app: dict, apps: list[dict], categorias: dict, atualizado: str) -
       <p>{('Esse endereço é do projeto e pode redirecionar para um espelho oficial dele. ' if espelho else '')}{origem_texto}</p>
     </article>
 
-    {f'''<section style="padding:10px 0 60px">
+    {guia_bloco}{f'''<section style="padding:10px 0 60px">
       <div class="secao-topo">
         <div>
           <span class="olho">Da mesma categoria</span>

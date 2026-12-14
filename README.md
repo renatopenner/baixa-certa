@@ -20,6 +20,7 @@ dados/apps.json            # o catálogo (versão, links, licença, preço, text
 dados/icones.json          # overrides de ícone (logo ou título da Wikipédia)
 dados/melhores.json        # Top 5 de cada categoria: função + porquê
 dados/top100.json          # ranking dos 100 mais usados (gerado)
+dados/guias/rustdesk-servidor.html  # guia de servidor próprio inserido na ficha do RustDesk
 pesquisa/links-a.json      # fonte da pesquisa (grupo A — escritório/mídia/imagem/dev)
 pesquisa/links-b.json      # fonte da pesquisa (grupo B — utilidades/segurança/internet)
 pesquisa/links-c.json      # jogos verificados manualmente (substituem o Drift Hunters)

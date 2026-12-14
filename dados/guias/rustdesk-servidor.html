@@ -1,0 +1,73 @@
+<section class="prosa" id="servidor-proprio">
+  <h2>Servidor próprio: como fazer o seu de graça</h2>
+  <p>O RustDesk normalmente usa o servidor público do projeto. Para uma empresa, o melhor é ter o seu próprio servidor de ID e de relay: os aparelhos passam a usar o seu endereço, os IDs ficam sob o seu controle e o tráfego continua criptografado de ponta a ponta. O servidor não guarda as suas sessões nem arquivos; ele coordena as conexões e, quando necessário, retransmite os dados cifrados.</p>
+  <p>O cliente RustDesk é gratuito e open source. O <strong>RustDesk Server Pro oficial</strong> é pago, mas existem projetos abertos que entregam a mesma base — e alguns cobrem quase todas as funções de administração do Pro. A licença não custa nada; o que você paga é o servidor e a banda.</p>
+
+  <h2>As opções abertas</h2>
+
+  <div class="card-bloco">
+    <h3>RustDesk Server OSS — o básico, sem custo</h3>
+    <p>É o servidor oficial de código aberto, com <code>hbbs</code> (ID) e <code>hbbr</code> (relay). Não tem console web nem agenda de endereços; serve muito bem para acesso remoto simples e para quem quer controlar o servidor sem pagar licença. Licença AGPL-3.0.</p>
+    <p>Links: <a href="https://github.com/rustdesk/rustdesk-server" target="_blank" rel="noopener">repositório</a> · <a href="https://rustdesk.com/docs/pt/self-host/" target="_blank" rel="noopener">documentação de self-host</a> · <a href="https://rustdesk.com/docs/pt/self-host/rustdesk-server-oss/docker/" target="_blank" rel="noopener">instalação com Docker</a></p>
+  </div>
+
+  <div class="card-bloco">
+    <h3>CortenDesk — a opção mais próxima do Pro</h3>
+    <p>Projeto comunitário, licença AGPL-3.0, que junta <code>hbbs</code>/<code>hbbr</code> e um console web no mesmo container. Traz gestão de dispositivos e usuários, grupos, address book, 2FA, login OIDC (Keycloak, Entra ID, Google etc.), logs de auditoria, políticas para clientes, API REST e web client. Os clientes RustDesk oficiais funcionam sem alteração.</p>
+    <p>Não é um projeto oficial da RustDesk: teste em homologação, avalie a segurança e faça backup antes de usar em produção. Para quem quer continuar com o cliente RustDesk e ter um “Pro grátis”, é o caminho mais completo hoje.</p>
+    <p>Link: <a href="https://github.com/marcpope/cortendesk" target="_blank" rel="noopener">github.com/marcpope/cortendesk</a></p>
+  </div>
+
+  <div class="card-bloco">
+    <h3>MeshCentral — suíte completa de gestão</h3>
+    <p>Outra alternativa 100% open source, com licença Apache-2.0. Tem console web, usuários e grupos, permissões, 2FA, LDAP/SAML/OIDC, auditoria, desktop remoto, terminal e arquivos. É uma plataforma de gestão remota (RMM) com agente próprio, não um servidor de ID do RustDesk; escolha se a empresa precisa administrar uma frota inteira.</p>
+    <p>Link: <a href="https://github.com/Ylianst/MeshCentral" target="_blank" rel="noopener">github.com/Ylianst/MeshCentral</a></p>
+  </div>
+
+  <div class="card-bloco">
+    <h3>rustdesk-api — console comunitário</h3>
+    <p>Projeto MIT que adiciona ao Server OSS um console com usuários, dispositivos, address book, grupos, tags, OIDC/LDAP e logs. É uma alternativa mais enxuta; confira no repositório o estado de manutenção e a compatibilidade com a sua versão do RustDesk.</p>
+    <p>Link: <a href="https://github.com/lejianwen/rustdesk-api" target="_blank" rel="noopener">github.com/lejianwen/rustdesk-api</a></p>
+  </div>
+
+  <h2>Como montar</h2>
+  <p>Você precisa de uma máquina Linux (VPS ou servidor da empresa) com Docker. Se os clientes estiverem só na rede interna ou no tailnet, pode usar o endereço interno; para atender gente de fora, é preciso liberar o acesso na internet (de preferência com domínio e HTTPS) ou usar uma VPN em cada cliente.</p>
+  <div class="passos">
+    <div class="passo">
+      <h3>Escolha onde rodar</h3>
+      <p>Um servidor Linux com Docker. Para acesso externo, use IP público e domínio; para uso interno, o endereço da LAN/tailnet basta.</p>
+    </div>
+    <div class="passo">
+      <h3>Suba o servidor</h3>
+      <p>Use o Server OSS para o básico ou o CortenDesk para ter console. Guarde a chave pública que o servidor gerar.</p>
+    </div>
+    <div class="passo">
+      <h3>Aponte o RustDesk</h3>
+      <p>No cliente: Configurações → Rede. Preencha ID Server, Relay Server, API Server (se houver) e Key. Teste com dois computadores.</p>
+    </div>
+  </div>
+
+  <h2>Exemplo: subindo o CortenDesk</h2>
+  <p>Este é o comando do README do projeto (use uma versão atual e leia o README antes):</p>
+  <code class="url-dl" style="white-space:pre-wrap">docker run -d --name cortendesk \
+  -e APP_URL=https://rd.seudominio.com \
+  -e CORTENDESK_ADMIN_PASSWORD=TroqueEstaSenha \
+  -p 8080:8080 -p 21115-21117:21115-21117 -p 21116:21116/udp \
+  -v cortendesk-data:/data \
+  ghcr.io/marcpope/cortendesk:1.24.1</code>
+  <p>O console usa a porta <code>8080</code> e o servidor usa <code>21115–21117</code> (TCP) e <code>21116/UDP</code>. Para uso na internet, coloque um proxy reverso com HTTPS (Caddy, Nginx ou Traefik) na frente. A chave pública fica em <code>/data/rustdesk/id_ed25519.pub</code> ou na tela de configurações do console. Troque a senha inicial do administrador.</p>
+
+  <h2>Configurando o cliente RustDesk</h2>
+  <p>Em cada computador que vai usar o seu servidor, abra <strong>Configurações → Rede</strong> e preencha:</p>
+  <ul>
+    <li><strong>ID Server:</strong> <code>seudominio.com:21116</code> (ou o IP interno, se for LAN/tailnet)</li>
+    <li><strong>Relay Server:</strong> <code>seudominio.com:21117</code></li>
+    <li><strong>API Server:</strong> <code>https://seudominio.com</code> — só para CortenDesk ou Server Pro; no Server OSS puro não existe API</li>
+    <li><strong>Key:</strong> o conteúdo do arquivo <code>id_ed25519.pub</code> gerado pelo servidor</li>
+  </ul>
+  <p>Depois de aplicar, instale o RustDesk em dois aparelhos e faça uma conexão de teste. Se você usa o cliente com WebSocket (rede que bloqueia as portas 2111x), a configuração extra está no README do projeto escolhido.</p>
+
+  <h2>Segurança e custo</h2>
+  <p>O servidor não hospeda suas sessões nem arquivos; ele registra IDs/chaves e retransmite dados cifrados quando a conexão direta não funciona. Ainda assim, é uma peça crítica: use HTTPS/TLS, libere só as portas necessárias, mantenha o servidor atualizado, faça backup do volume e ative 2FA/OIDC quando o console oferecer. Se a empresa precisa de suporte oficial e contrato, o <a href="https://rustdesk.com/pricing" target="_blank" rel="noopener">Server Pro</a> é a opção paga; os projetos acima são alternativas abertas mantidas pela comunidade.</p>
+  <p>O Baixa Certa não hospeda esse servidor: este guia explica como você pode montar o seu. Para uma empresa sem equipe técnica, vale pedir a instalação a um profissional de TI.</p>
+</section>
