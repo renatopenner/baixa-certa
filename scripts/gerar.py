@@ -566,6 +566,23 @@ def banner_rotativo() -> str:
               </div>
             </div>
           </article>
+
+          <article class="banner-slide" data-tema-banner="rustdesk" aria-hidden="true">
+            <img class="banner-bg" src="img/banner-rustdesk.jpg" alt="" loading="lazy" decoding="async">
+            <div class="banner-scrim" aria-hidden="true"></div>
+            <div class="banner-conteudo">
+              <span class="banner-badge">Acesso remoto · Open Source</span>
+              <div class="banner-titulo-wrap">
+                <img class="banner-ico" src="img/apps/rustdesk.svg" alt="" width="46" height="46">
+                <h2>RustDesk</h2>
+              </div>
+              <p>Controle outro PC ou celular pela internet com código de sessão, teclado e mouse, transferência de arquivos e servidor próprio opcional — grátis e open source.</p>
+              <div class="banner-acoes">
+                <a class="btn banner-cta-primary" href="a/rustdesk.html">Baixar RustDesk 1.5.5 →</a>
+                <a class="btn banner-cta-sec" href="https://github.com/rustdesk/rustdesk" target="_blank" rel="noopener">Código no GitHub ↗</a>
+              </div>
+            </div>
+          </article>
         </div>
 
         <button class="banner-nav banner-prev" type="button" aria-label="Banner anterior">‹</button>
@@ -574,6 +591,7 @@ def banner_rotativo() -> str:
           <button class="banner-dot ativo" type="button" role="tab" aria-selected="true" aria-label="BaixaTube Web"></button>
           <button class="banner-dot" type="button" role="tab" aria-selected="false" aria-label="SuperVolume"></button>
           <button class="banner-dot" type="button" role="tab" aria-selected="false" aria-label="Drift Editor de Vídeo"></button>
+          <button class="banner-dot" type="button" role="tab" aria-selected="false" aria-label="RustDesk"></button>
         </div>
       </div>
 """
